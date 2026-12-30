@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Simbiosis Mutualisme — WhatsApp Chat Story</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (WhatsApp Authentic Light & Dark Mode)
+       ========================================================================== */
+    :root {
+      --font-wa: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      /* Page backdrop (desktop showcase) */
+      --stage-bg: radial-gradient(circle at 20% 10%, #d8f3e5 0%, #eef2f1 42%, #e3e8ee 100%);
+      --panel-bg: rgba(255, 255, 255, 0.86);
+      --panel-border: rgba(17, 27, 33, 0.08);
+      --panel-text: #111b21;
+      --panel-muted: #54656f;
+      --panel-accent: #008069;
+      --panel-accent-hover: #006b57;
+      --panel-chip-bg: #f0f2f5;
+      --panel-chip-active: #d9fdd3;
+      --panel-chip-active-text: #005c4b;
+
+      /* WhatsApp Light Theme */
+      --wa-header-bg: #008069;
+      --wa-header-text: #ffffff;
+      --wa-header-sub: rgba(255, 255, 255, 0.86);
+      --wa-wallpaper: #efeae2;
+      --wa-doodle-color: #c8bfb0;
+      --wa-doodle-opacity: 0.24;
+
+      --wa-in-bg: #ffffff;
+      --wa-in-text: #111b21;
+      --wa-out-bg: #d9fdd3;
+      --wa-out-text: #111b21;
+
+      --wa-meta-text: #667781;
+      --wa-tick-grey: #8696a0;
+      --wa-tick-blue: #53bdeb;
+
+      --wa-quote-in-bg: rgba(0, 0, 0, 0.05);
+      --wa-quote-out-bg: rgba(0, 0, 0, 0.06);
+      --wa-quote-bar-leon: #02a698;
+      --wa-quote-bar-aku: #53bdeb;
+      --wa-quote-name-leon: #028f83;
+      --wa-quote-name-aku: #027eb5;
+
+      --wa-sys-bg: rgba(255, 255, 255, 0.92);
+      --wa-sys-text: #54656f;
+      --wa-date-bg: #ffffff;
+      --wa-date-text: #54656f;
+      --wa-chapter-bg: #d7f0eb;
+      --wa-chapter-text: #005c4b;
+
+      --wa-footer-bg: #f0f2f5;
+      --wa-input-bg: #ffffff;
+      --wa-input-text: #111b21;
+      --wa-icon-muted: #54656f;
+      --wa-deleted-text: #667781;
+      --wa-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+      --highlight-flash: rgba(255, 224, 102, 0.65);
+
+      --toast-bg: rgba(255, 255, 255, 0.96);
+      --toast-text: #111b21;
+      --toast-sub: #54656f;
+      --toast-border: rgba(0, 128, 105, 0.25);
+
+      --phone-frame: #181f24;
+      --phone-notch: #0d1216;
+    }
+
+    html[data-theme="dark"] {
+      --stage-bg: radial-gradient(circle at 20% 10%, #102a29 0%, #0b1116 55%, #070b0f 100%);
+      --panel-bg: rgba(24, 34, 41, 0.88);
+      --panel-border: rgba(255, 255, 255, 0.08);
+      --panel-text: #e9edef;
+      --panel-muted: #8696a0;
+      --panel-accent: #00a884;
+      --panel-accent-hover: #06cf9c;
+      --panel-chip-bg: #202c33;
+      --panel-chip-active: #005c4b;
+      --panel-chip-active-text: #d9fdd3;
+
+      /* WhatsApp Dark Theme */
+      --wa-header-bg: #202c33;
+      --wa-header-text: #e9edef;
+      --wa-header-sub: #8696a0;
+      --wa-wallpaper: #0b141a;
+      --wa-doodle-color: #2a3942;
+      --wa-doodle-opacity: 0.42;
+
+      --wa-in-bg: #202c33;
+      --wa-in-text: #e9edef;
+      --wa-out-bg: #005c4b;
+      --wa-out-text: #e9edef;
+
+      --wa-meta-text: #8696a0;
+      --wa-tick-grey: #8696a0;
+      --wa-tick-blue: #53bdeb;
+
+      --wa-quote-in-bg: rgba(0, 0, 0, 0.22);
+      --wa-quote-out-bg: rgba(0, 0, 0, 0.22);
+      --wa-quote-bar-leon: #06cf9c;
+      --wa-quote-bar-aku: #53bdeb;
+      --wa-quote-name-leon: #06cf9c;
+      --wa-quote-name-aku: #53bdeb;
+
+      --wa-sys-bg: #182229;
+      --wa-sys-text: #aebac1;
+      --wa-date-bg: #182229;
+      --wa-date-text: #aebac1;
+      --wa-chapter-bg: #113b35;
+      --wa-chapter-text: #7ae2cc;
+
+      --wa-footer-bg: #202c33;
+      --wa-input-bg: #2a3942;
+      --wa-input-text: #e9edef;
+      --wa-icon-muted: #8696a0;
+      --wa-deleted-text: #8696a0;
+      --wa-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.28);
+      --highlight-flash: rgba(6, 207, 156, 0.35);
+
+      --toast-bg: rgba(32, 44, 51, 0.96);
+      --toast-text: #e9edef;
+      --toast-sub: #aebac1;
+      --toast-border: rgba(6, 207, 156, 0.35);
+
+      --phone-frame: #0f151a;
+      --phone-notch: #05080a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-wa);
+      background: var(--stage-bg);
+      color: var(--panel-text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ==========================================================================
+       OUTER APP LAYOUT (Control Panel + Smartphone Frame)
+       ========================================================================== */
+    .app-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 980px;
+    }
+
+    /* Side Control Panel */
+    .control-panel {
+      width: 320px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--panel-accent);
+      background: var(--panel-chip-active);
+      padding: 5px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--panel-text);
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--panel-muted);
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: var(--panel-accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 128, 105, 0.26);
+    }
+
+    .primary-cta:hover {
+      background: var(--panel-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .primary-cta:active {
+      transform: translateY(0);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--panel-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .segmented.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .segmented.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .btn-chip {
+      border: 1px solid var(--panel-border);
+      background: var(--panel-chip-bg);
+      color: var(--panel-text);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-chip:hover {
+      border-color: var(--panel-accent);
+    }
+
+    .btn-chip.active {
+      background: var(--panel-chip-active);
+      color: var(--panel-chip-active-text);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: var(--panel-chip-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--panel-accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--panel-muted);
+      font-weight: 500;
+    }
+
+    .hint-box {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--panel-muted);
+      background: var(--panel-chip-bg);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .hint-box strong {
+      color: var(--panel-text);
+    }
+
+    /* ==========================================================================
+       SMARTPHONE FRAME
+       ========================================================================== */
+    .phone-shell {
+      width: 400px;
+      height: 820px;
+      max-height: calc(100vh - 40px);
+      background: var(--phone-frame);
+      border-radius: 46px;
+      padding: 12px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--wa-wallpaper);
+    }
+
+    /* Top Status Bar inside Phone */
+    .wa-statusbar {
+      height: 26px;
+      background: var(--wa-header-bg);
+      color: var(--wa-header-text);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 18px;
+      background: var(--phone-notch);
+      border-radius: 999px;
+      z-index: 35;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* WhatsApp Chat Header */
+    .wa-header {
+      height: 60px;
+      background: var(--wa-header-bg);
+      color: var(--wa-header-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 25;
+    }
+
+    .wa-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wa-icon-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .wa-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .wa-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #2b4162 0%, #12100e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .wa-contact-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin-left: 4px;
+    }
+
+    .wa-contact-name {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-contact-status {
+      font-size: 12px;
+      color: var(--wa-header-sub);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
+    }
+
+    .wa-contact-status.typing {
+      color: #7ae2cc;
+      font-weight: 600;
+    }
+
+    .wa-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION BANNER (23.32 Preview)
+       ========================================================================== */
+    .wa-toast {
+      position: absolute;
+      top: 32px;
+      left: 10px;
+      right: 10px;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid var(--toast-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      z-index: 60;
+      transform: translateY(-140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .wa-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wa-toast-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b4162 0%, #12100e 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wa-toast-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wa-toast-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .wa-toast-app {
+      font-weight: 700;
+      color: #008069;
+    }
+
+    .wa-toast-time {
+      color: var(--toast-sub);
+      font-size: 11px;
+    }
+
+    .wa-toast-msg {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--toast-text);
+    }
+
+    /* ==========================================================================
+       CHAT AREA WITH WHATSAPP DOODLE WALLPAPER
+       ========================================================================== */
+    .wa-chat-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 10px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      scroll-behavior: smooth;
+      background-color: var(--wa-wallpaper);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238c8478' stroke-width='1.3' stroke-opacity='0.18'%3E%3Cpath d='M18 22h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-9l-5 5v-5h-4a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z'/%3E%3Ccircle cx='85' cy='25' r='9'/%3E%3Cpath d='M82 23h.01M88 23h.01M81 28c2 2.5 6 2.5 8 0'/%3E%3Cpath d='M25 84c0-4 5-6 8-2 3-4 8-2 8 2 0 5-8 10-8 10s-8-5-8-10z'/%3E%3Cpath d='M78 78h16v14a8 8 0 0 1-16 0zM94 82h4a3 3 0 0 1 0 6h-4'/%3E%3Cpath d='M54 50l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L45 57l6-1z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 130px 130px;
+    }
+
+    html[data-theme="dark"] .wa-chat-area {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e9edef' stroke-width='1.3' stroke-opacity='0.06'%3E%3Cpath d='M18 22h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-9l-5 5v-5h-4a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z'/%3E%3Ccircle cx='85' cy='25' r='9'/%3E%3Cpath d='M82 23h.01M88 23h.01M81 28c2 2.5 6 2.5 8 0'/%3E%3Cpath d='M25 84c0-4 5-6 8-2 3-4 8-2 8 2 0 5-8 10-8 10s-8-5-8-10z'/%3E%3Cpath d='M78 78h16v14a8 8 0 0 1-16 0zM94 82h4a3 3 0 0 1 0 6h-4'/%3E%3Cpath d='M54 50l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L45 57l6-1z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .wa-chat-area::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .wa-chat-area::-webkit-scrollbar-thumb {
+      background: rgba(134, 150, 160, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Date / Chapter / System Pills */
+    .wa-pill-row {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 6px;
+      animation: fadeInUp 0.25s ease both;
+    }
+
+    .wa-date-pill {
+      background: var(--wa-date-bg);
+      color: var(--wa-date-text);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 5px 12px;
+      border-radius: 8px;
+      box-shadow: var(--wa-shadow);
+      text-transform: uppercase;
+    }
+
+    .wa-chapter-pill {
+      background: var(--wa-chapter-bg);
+      color: var(--wa-chapter-text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: var(--wa-shadow);
+      text-transform: uppercase;
+    }
+
+    .wa-sys-pill {
+      background: var(--wa-sys-bg);
+      color: var(--wa-sys-text);
+      font-size: 11.5px;
+      line-height: 1.4;
+      padding: 6px 12px;
+      border-radius: 10px;
+      box-shadow: var(--wa-shadow);
+      max-width: 90%;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .wa-sys-pill .replay-toast-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      background: #008069;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      font-style: normal;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .wa-sys-pill .replay-toast-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    /* Message Rows & Bubbles */
+    .wa-msg-row {
+      display: flex;
+      width: 100%;
+      padding: 0 4px;
+      margin-top: 2px;
+      animation: fadeInUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wa-msg-row.new-group {
+      margin-top: 8px;
+    }
+
+    .wa-msg-row.in {
+      justify-content: flex-start;
+    }
+
+    .wa-msg-row.out {
+      justify-content: flex-end;
+    }
+
+    .wa-bubble {
+      position: relative;
+      max-width: 82%;
+      min-width: 68px;
+      padding: 6px 8px 6px 9px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.38;
+      box-shadow: var(--wa-shadow);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      transition: background-color 0.35s ease;
+    }
+
+    .wa-msg-row.in .wa-bubble {
+      background: var(--wa-in-bg);
+      color: var(--wa-in-text);
+    }
+
+    .wa-msg-row.out .wa-bubble {
+      background: var(--wa-out-bg);
+      color: var(--wa-out-text);
+    }
+
+    /* Authentic Bubble Tails on first message of group */
+    .wa-msg-row.in.new-group .wa-bubble {
+      border-top-left-radius: 0;
+    }
+
+    .wa-msg-row.in.new-group .wa-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 0;
+      height: 0;
+      border-top: 0 solid transparent;
+      border-bottom: 11px solid transparent;
+      border-right: 9px solid var(--wa-in-bg);
+    }
+
+    .wa-msg-row.out.new-group .wa-bubble {
+      border-top-right-radius: 0;
+    }
+
+    .wa-msg-row.out.new-group .wa-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -8px;
+      width: 0;
+      height: 0;
+      border-top: 0 solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 9px solid var(--wa-out-bg);
+    }
+
+    /* Highlight flash when clicking a quote */
+    .wa-bubble.highlight {
+      animation: highlightFlash 1.4s ease;
+    }
+
+    @keyframes highlightFlash {
+      0%, 100% { filter: brightness(1); transform: scale(1); }
+      20%, 60% { background-color: var(--highlight-flash); transform: scale(1.015); }
+    }
+
+    /* Quote / Reply Block */
+    .wa-quote {
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+      padding: 5px 8px 5px 9px;
+      margin-bottom: 5px;
+      border-left: 3.5px solid var(--wa-quote-bar-leon);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    .wa-quote:hover {
+      opacity: 0.85;
+    }
+
+    .wa-msg-row.in .wa-quote {
+      background: var(--wa-quote-in-bg);
+    }
+
+    .wa-msg-row.out .wa-quote {
+      background: var(--wa-quote-out-bg);
+    }
+
+    .wa-quote.q-leon {
+      border-left-color: var(--wa-quote-bar-leon);
+    }
+
+    .wa-quote.q-aku {
+      border-left-color: var(--wa-quote-bar-aku);
+    }
+
+    .wa-quote-name {
+      font-weight: 700;
+      font-size: 11.5px;
+      margin-bottom: 1px;
+    }
+
+    .wa-quote.q-leon .wa-quote-name {
+      color: var(--wa-quote-name-leon);
+    }
+
+    .wa-quote.q-aku .wa-quote-name {
+      color: var(--wa-quote-name-aku);
+    }
+
+    .wa-quote-text {
+      color: var(--wa-meta-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    /* Message Text & Floating Meta */
+    .wa-text {
+      display: inline;
+    }
+
+    .wa-text.deleted {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--wa-deleted-text);
+      font-style: italic;
+      font-size: 13.5px;
+    }
+
+    .wa-meta-spacer {
+      display: inline-block;
+      width: 58px;
+      height: 1px;
+    }
+
+    .wa-meta-spacer.in-only {
+      width: 40px;
+    }
+
+    .wa-meta {
+      float: right;
+      margin: 4px 0 -2px 8px;
+      font-size: 10.5px;
+      color: var(--wa-meta-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Media Cards inside Bubbles */
+    .wa-media-card {
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 4px;
+      cursor: zoom-in;
+      position: relative;
+      width: 248px;
+      max-width: 100%;
+    }
+
+    .wa-media-card:hover .zoom-hint {
+      opacity: 1;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    /* IG Story Mini Reply Preview (22.48) */
+    .ig-reply-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa-quote-in-bg);
+      border-left: 3.5px solid #e1306c;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+    }
+
+    .ig-reply-thumb {
+      width: 38px;
+      height: 48px;
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #4b3832 0%, #854442 55%, #be9b7b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-reply-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ig-reply-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e1306c;
+    }
+
+    .ig-reply-desc {
+      font-size: 11.5px;
+      color: var(--wa-meta-text);
+      line-height: 1.25;
+    }
+
+    /* IG Story Dira & Bima Card (23.12) */
+    .ig-story-card {
+      width: 248px;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      background: linear-gradient(170deg, #f69d7e 0%, #e07a5f 38%, #6c4675 78%, #2b2d42 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px 14px;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .ig-story-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .ig-story-bars span {
+      flex: 1;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .ig-story-bars span.done {
+      background: #fff;
+    }
+
+    .ig-story-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+
+    .ig-story-dp {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-story-dp-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      color: #6c4675;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-story-caption {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Evidence Screenshot Card (18.36) */
+    .evidence-card {
+      width: 252px;
+      background: #efeae2;
+      border-radius: 8px;
+      padding: 18px 12px 14px;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .evidence-tag {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .evidence-bubble {
+      background: #ffffff;
+      color: #111b21;
+      border-radius: 0 9px 9px 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 1;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .evidence-bubble .ev-time {
+      font-size: 9.5px;
+      color: #667781;
+      margin-left: 8px;
+    }
+
+    .evidence-circle-svg {
+      position: absolute;
+      inset: 6px 2px 2px 2px;
+      width: calc(100% - 4px);
+      height: calc(100% - 8px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Typing Indicator Bubble */
+    .typing-row {
+      display: flex;
+      justify-content: flex-start;
+      padding: 0 4px;
+      margin-top: 6px;
+      animation: fadeInUp 0.2s ease both;
+    }
+
+    .typing-bubble {
+      background: var(--wa-in-bg);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 12px;
+      box-shadow: var(--wa-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--wa-meta-text);
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounceDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       WHATSAPP BOTTOM INPUT BAR
+       ========================================================================== */
+    .wa-footer {
+      background: var(--wa-footer-bg);
+      padding: 7px 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+    }
+
+    .wa-input-pill {
+      flex: 1;
+      height: 44px;
+      background: var(--wa-input-bg);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 8px;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+      color: var(--wa-icon-muted);
+    }
+
+    .wa-input-fake {
+      flex: 1;
+      font-size: 14.5px;
+      color: var(--wa-meta-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+    }
+
+    .wa-send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #00a884;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 168, 132, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .wa-send-btn:hover {
+      background: #008f70;
+      transform: scale(1.04);
+    }
+
+    .wa-send-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       LIGHTBOX MODAL
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-content {
+      transform: scale(1.22);
+      transform-origin: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile Toolbar (compact, shown when screen is narrow) */
+    .mobile-toolbar {
+      display: none;
+      background: var(--wa-header-bg);
+      color: var(--wa-header-text);
+      padding: 6px 10px;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .mobile-toolbar .m-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-toolbar .m-btn.active {
+      background: #d9fdd3;
+      color: #005c4b;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile Fullscreen Experience)
+       ========================================================================== */
+    @media (max-width: 820px) {
+      body {
+        padding: 0;
+        background: var(--wa-wallpaper);
+      }
+
+      .app-layout {
+        flex-direction: column;
+        gap: 0;
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+      }
+
+      .control-panel {
+        display: none;
+      }
+
+      .phone-shell {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+      }
+
+      .wa-statusbar,
+      .phone-notch {
+        display: none;
+      }
+
+      .mobile-toolbar {
+        display: flex;
+      }
+
+      .lightbox-content {
+        transform: scale(1.06);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- ================================================================
+         SIDE CONTROL PANEL (Desktop / Tablet)
+         ================================================================ -->
+    <aside class="control-panel" aria-label="Kontrol Cerita">
+      <div class="panel-badge">
+        <span>●</span> WhatsApp Chat Story
+      </div>
+      <div>
+        <h1 class="panel-title">Simbiosis Mutualisme</h1>
+        <p class="panel-desc">
+          Babak 1 &amp; Babak 2 lengkap tanpa potongan. Klik balasan <em>quote</em> untuk melompat ke pesan asli, atau klik foto untuk memperbesar.
+        </p>
+      </div>
+
+      <button id="btnStartLive" class="primary-cta" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <span id="btnStartLiveText">Mulai Putar Interaktif (Live)</span>
+      </button>
+
+      <!-- Mode Baca -->
+      <div class="control-group">
+        <div class="control-label">Mode Baca</div>
+        <div class="segmented">
+          <button class="btn-chip" data-mode="auto" id="modeAuto" type="button">Otomatis</button>
+          <button class="btn-chip" data-mode="step" id="modeStep" type="button">Ketuk</button>
+          <button class="btn-chip active" data-mode="all" id="modeAll" type="button">Semua</button>
+        </div>
+      </div>
+
+      <!-- Kecepatan Putar -->
+      <div class="control-group">
+        <div class="control-label">Kecepatan Otomatis</div>
+        <div class="segmented cols-4">
+          <button class="btn-chip speed-btn active" data-speed="1" type="button">1x</button>
+          <button class="btn-chip speed-btn" data-speed="1.5" type="button">1.5x</button>
+          <button class="btn-chip speed-btn" data-speed="2" type="button">2x</button>
+          <button class="btn-chip speed-btn" data-speed="3" type="button">3x</button>
+        </div>
+      </div>
+
+      <!-- Navigasi Babak -->
+      <div class="control-group">
+        <div class="control-label">Navigasi Cepat</div>
+        <div class="segmented">
+          <button class="btn-chip" id="jumpBabak1" type="button">Babak 1</button>
+          <button class="btn-chip" id="jumpBabak2" type="button">Babak 2</button>
+          <button class="btn-chip" id="btnReset" type="button">Ulang</button>
+        </div>
+      </div>
+
+      <!-- Tema & Suara -->
+      <div class="control-group">
+        <div class="control-label">Tampilan &amp; Audio</div>
+        <div class="segmented cols-2">
+          <button class="btn-chip" id="toggleTheme" type="button">🌙 Mode Gelap</button>
+          <button class="btn-chip" id="toggleSound" type="button">🔊 Suara: ON</button>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-wrap">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressLabel">Siap dibaca</span>
+          <span id="progressCount">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="hint-box">
+        <strong>Tips:</strong> Di mode <em>Ketuk</em>, tekan tombol <strong>Spasi</strong> atau klik tombol kirim hijau di bawah layar chat untuk memunculkan pesan berikutnya.
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         SMARTPHONE MOCKUP FRAME
+         ================================================================ -->
+    <main class="phone-shell">
+      <div class="phone-notch" aria-hidden="true"></div>
+
+      <div class="phone-screen" id="phoneScreen">
+        <!-- Toast Notification Preview (23.32) -->
+        <div class="wa-toast" id="waToast" role="status" aria-live="polite">
+          <div class="wa-toast-avatar">L</div>
+          <div class="wa-toast-body">
+            <div class="wa-toast-top">
+              <span class="wa-toast-app">WhatsApp · Leon</span>
+              <span class="wa-toast-time">sekarang</span>
+            </div>
+            <div class="wa-toast-msg">
+              Jangan lupa selimutan, nanti kedinginan. Kalau masih gak bisa tidur, telepon aja—
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="wa-statusbar">
+          <span id="statusClock">23.32</span>
+          <div class="status-icons">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+            <svg width="15" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4h-3V2h-4v2H7v18h10V4zm-2 16H9V6h6v14z"/><rect x="10" y="9" width="4" height="9"/></svg>
+          </div>
+        </div>
+
+        <!-- Compact Mobile Toolbar (only visible on small screens) -->
+        <div class="mobile-toolbar">
+          <div style="display:flex; gap:5px;">
+            <button class="m-btn" id="mPlayPause" type="button">▶ Live</button>
+            <button class="m-btn" id="mStep" type="button">Lanjut</button>
+            <button class="m-btn active" id="mAll" type="button">Semua</button>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="m-btn" id="mBabak2" type="button">B2</button>
+            <button class="m-btn" id="mTheme" type="button">🌙</button>
+          </div>
+        </div>
+
+        <!-- WhatsApp Header -->
+        <header class="wa-header">
+          <div class="wa-header-left">
+            <button class="wa-icon-btn" title="Kembali" type="button" id="btnBackTop">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="wa-avatar" aria-label="Avatar Leon">L</div>
+            <div class="wa-contact-info">
+              <div class="wa-contact-name">Leon</div>
+              <div class="wa-contact-status" id="headerStatus">terakhir dilihat hari ini pukul 20.40</div>
+            </div>
+          </div>
+          <div class="wa-header-actions">
+            <button class="wa-icon-btn" title="Panggilan Video" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </button>
+            <button class="wa-icon-btn" title="Panggilan Suara" type="button">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+            <button class="wa-icon-btn" title="Menu Lainnya" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Chat Scroll Area -->
+        <section class="wa-chat-area" id="chatArea" aria-label="Ruang Obrolan WhatsApp"></section>
+
+        <!-- Bottom Input Bar -->
+        <footer class="wa-footer">
+          <div class="wa-input-pill">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <div class="wa-input-fake" id="fakeInputText">Ketik pesan...</div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </div>
+          <button class="wa-send-btn" id="waActionBtn" type="button" title="Lanjut pesan berikutnya / Rekam suara">
+            <svg id="waSendIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+            </svg>
+          </button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for Media Zoom -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Perbesar Gambar">
+    <div class="lightbox-inner">
+      <div class="lightbox-content" id="lightboxContent"></div>
+      <button class="lightbox-close" id="lightboxClose" type="button">Tutup Pratinjau</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       COMPLETE STORY SCRIPT (Babak 1 & Babak 2 — 100% Untouched Dialog)
+       ========================================================================== */
+    const STORY = [
+      // BABAK 1 — KEMARIN
+      { type: "date", text: "KEMARIN", id: "babak1" },
+      { type: "chapter", text: "BABAK 1 · SIMBIOSIS MUTUALISME" },
+
+      { id: "m-2042", sender: "leon", time: "20.42", text: "Cek depan kos, ada ojol.", status: "online" },
+      { sender: "aku", time: "20.44", text: "Lah? Aku gak pesen apa-apa deh.", tick: "blue" },
+      { sender: "leon", time: "20.44", text: "Dari aku." },
+      {
+        sender: "aku", time: "20.45", tick: "blue",
+        html: `Es kopi susu <em>less sugar</em>, <em>no ice</em>... terus di struk ada catatan buat abangnya: <em>"jangan lupa tisu biar gak basah kena embun"</em>. Tumben?`
+      },
+      { sender: "leon", time: "20.46", text: "Tadi sore kamu bilang pusing ngerjain revisi. Kebetulan aja lewat." },
+      { sender: "aku", time: "20.46", text: "Oh. Makasih ya.", tick: "blue" },
+      { sender: "leon", time: "20.46", text: "Hmm." },
+
+      {
+        id: "m-2248", sender: "leon", time: "22.48",
+        igReply: { label: "Membalas Story Anda", desc: "Meja kafe · 2 cangkir kopi" },
+        text: "Itu di meja kafe tadi tangan cowok siapa?"
+      },
+      { sender: "aku", time: "22.50", text: "Raka, temen kantor. Habis bahas kerjaan bentar sebelum balik.", tick: "blue" },
+      { sender: "leon", time: "22.50", text: "Oh." },
+      { sender: "leon", time: "22.51", text: "Kirain kamu udah pulang dari tadi." },
+      { sender: "aku", time: "22.51", text: "Udah di kos kok ini.", tick: "blue" },
+      { sender: "leon", time: "22.52", text: "Bagus deh." },
+
+      {
+        id: "m-2312-img", sender: "aku", time: "23.12", tick: "blue",
+        media: "ig-story-dira"
+      },
+      { sender: "aku", time: "23.12", text: "Ternyata zaman sekarang FwB juga manggil sayang, ya. Baru tahu.", tick: "blue" },
+      { type: "sys", text: "23.13 — Leon online, mengetik cukup lama...", status: "mengetik...", delay: 1400 },
+      { sender: "leon", time: "23.14", text: "Mana ada.", status: "online" },
+      { sender: "leon", time: "23.14", text: "Kita doang yang FwB. Kayaknya kamu baru ngerti konsep FwB ya. FwB tuh gak manggil sayang, gak manggil beb, gak baperan. FwB just friend with benefit. Apa ya istilahnya, versi lite Simbiosis Mutualisme." },
+      { sender: "leon", time: "23.15", text: "Saling membutuhkan. Si A dapat benefit ini, si B dapat benefit itu. Tanpa melibatkan perasaan. Tanpa baperan, tanpa cinta. Itu baru FwB. Kalau udah panggil sayang, mesra-mesraan, itu bukan FwB. Masuknya HTS juga bisa. Tapi tetap aja. Kalau udah kata sayang, gak jauh dari pacar. Itu logikanya." },
+      { sender: "aku", time: "23.16", text: "Makasih ya kuliah singkatnya.", tick: "blue" },
+      { id: "m-2316-aku", sender: "aku", time: "23.16", text: "Baru tahu ternyata FwB udah ada kurikulum baku lengkap pakai istilah biologi segala.", tick: "blue" },
+      {
+        sender: "leon", time: "23.16",
+        quote: { targetId: "m-2316-aku", name: "Anda", who: "aku", text: "Baru tahu ternyata FwB..." },
+        text: "Aku serius. Bukan soal sok tahu, tapi biar batasnya jelas aja. Kalau semua dicampuradukin, ujungnya berantakan."
+      },
+      { sender: "aku", time: "23.17", text: "Lucu juga ya. Katanya simbiosis mutualisme, tapi aturan mana yang boleh dan gak boleh malah kamu yang nentuin sepihak.", tick: "blue" },
+      { sender: "aku", time: "23.17", text: "Di kamus FwB mana ada pasal larangan manggil sayang? Kalau dua-duanya memang nyaman di situ, ya benefit mereka justru di situ—bukan ditentukan definisi pribadimu.", tick: "blue" },
+      { type: "sys", text: "mengetik... lalu berhenti... lalu mengetik lagi...", status: "mengetik...", delay: 1300 },
+      { sender: "leon", time: "23.18", text: "Ya tetap aja. Kata \"sayang\" itu bobotnya beda. Ada emosi di situ. Logikanya kan gitu.", status: "online" },
+      { sender: "aku", time: "23.19", text: "Rapi banget sih teorinya, berasa lagi baca SOP.", tick: "blue" },
+      { sender: "aku", time: "23.19", text: "Masalahnya, kalau ukuran hubungan cuma dilihat dari panggilan, berarti orang yang manggil sayang tapi gak peduli sama sekali udah otomatis pacar dong?", tick: "blue" },
+      { sender: "aku", time: "23.19", text: "Banyak amat klausulnya buat hubungan yang katanya gak mau ribet.", tick: "blue" },
+      { sender: "leon", time: "23.20", text: "Aku cuma gak mau salah kaprah aja." },
+      { sender: "aku", time: "23.20", text: "Beneran?", tick: "blue" },
+      { sender: "aku", time: "23.20", text: "Soalnya aneh juga. Yang paling sering ceramah soal \"jangan baper\" biasanya malah yang paling panik sendiri begitu denger satu kata manis.", tick: "blue" },
+      { sender: "leon", time: "23.21", text: "Aku gak panik." },
+      { sender: "aku", time: "23.21", text: "Oke.", tick: "blue" },
+      {
+        sender: "aku", time: "23.21", tick: "blue",
+        quote: { targetId: "m-2042", name: "Leon", who: "leon", text: "Cek depan kos, ada ojol." },
+        text: "Ini tadi kamu inget pesananku less sugar, no ice, pake catatan tisu segala, tanpa nanya."
+      },
+      {
+        sender: "aku", time: "23.22", tick: "blue",
+        quote: { targetId: "m-2248", name: "Leon", who: "leon", text: "Itu di meja kafe tadi tangan cowok siapa?" },
+        text: "Terus yang ini... tiba-tiba nanya tangan cowok di Story aku jam sebelas kurang."
+      },
+      { sender: "aku", time: "23.22", text: "Kalau pakai logikamu tadi, dua-duanya masuk bab mana di buku panduan FwB?", tick: "blue" },
+      { type: "sys", text: "Centang dua langsung berubah biru. Hening. Leon online... tidak mengetik selama dua menit penuh.", status: "online", delay: 1600 },
+      { sender: "leon", time: "23.24", text: "Itu refleks doang." },
+      { sender: "leon", time: "23.24", text: "Sopan santun. Sesama teman kan wajar merhatiin hal kecil." },
+      { sender: "leon", time: "23.24", text: "Soal Raka juga cuma memastikan partner simbiosis gak bentrok jadwal. Biar efisien." },
+      { sender: "aku", time: "23.25", text: "Oh, sopan santun. Biar efisien. Noted.", tick: "blue" },
+      { sender: "aku", time: "23.25", text: "Panjang banget sih penjelasannya buat sekadar bilang kamu cuma mau enaknya doang tanpa tanggung jawabnya.", tick: "blue" },
+      { type: "sys", text: "23.26 — Dibaca. Hening lagi.", status: "hening...", delay: 1100 },
+      { sender: "aku", time: "23.27", text: "Ya udah deh. Besok jaket hitammu yang ketinggalan di kos aku titipin ojol aja ya. Takutnya nanti kena pasal HTS. Kan berabe kalau melanggar logika.", tick: "blue" },
+      { type: "sys", text: "mengetik... muncul nyaris setengah detik setelah terkirim", status: "mengetik...", delay: 900 },
+      { sender: "leon", time: "23.27", text: "Gak usah.", status: "online" },
+      { sender: "leon", time: "23.27", text: "Pake aja dulu." },
+      { sender: "leon", time: "23.27", text: "AC kamarmu kan suka gak beres kalau malam hujan, anginnya masuk dari jendela." },
+      { sender: "leon", time: "23.28", deleted: true, text: "Pesan ini telah dihapus" },
+      { sender: "leon", time: "23.28", text: "Maksudku biar gak ribet aja kalau kamu masuk angin terus besok gak bisa ketemu. Gak efisien." },
+      { sender: "aku", time: "23.29", text: "Hahaha.", tick: "blue" },
+      { sender: "aku", time: "23.29", text: "Iya deh, partner simbiosis. Selamat tidur.", tick: "blue" },
+      { type: "sys", text: "23.29 — Leon online", status: "online", delay: 700 },
+      { sender: "leon", time: "23.30", text: "Tidur. Jangan begadang." },
+      { sender: "leon", time: "23.30", text: "Besok pagi kabarin kalau udah bangun. Buat ngecek aja, siapa tahu kamu telat." },
+      { sender: "aku", time: "23.31", text: "Siap, Pak Dosen.", tick: "blue" },
+      {
+        type: "sys",
+        triggerToast: true,
+        text: "23.32 — Pratinjau notifikasi muncul sekejap di atas layar: \"Jangan lupa selimutan, nanti kedinginan. Kalau masih gak bisa tidur, telepon aja—\"",
+        replayToast: true,
+        delay: 2600
+      },
+      { sender: "leon", time: "23.32", deleted: true, text: "Pesan ini telah dihapus" },
+      { sender: "leon", time: "23.32", text: "Malam.", status: "terakhir dilihat hari ini pukul 23.32" },
+
+      // BABAK 2 — HARI INI
+      { type: "date", text: "HARI INI", id: "babak2" },
+      { type: "chapter", text: "BABAK 2 · RUNTUHNYA LOGIKA" },
+
+      { sender: "leon", time: "07.18", text: "Udah bangun?", status: "online" },
+      { sender: "leon", time: "07.18", text: "Katanya semalem disuruh ngabarin." },
+      { sender: "aku", time: "07.22", text: "Baru melek. Hampir aja kelewat.", tick: "blue" },
+      { sender: "aku", time: "07.22", text: "Semalem tidurnya nyenyak banget, jaketmu wangi laundry.", tick: "blue" },
+      { sender: "leon", time: "07.23", text: "Bagus deh. Biar hari ini fokus." },
+      { sender: "aku", time: "07.23", text: "Oh iya, semalem sebelum chat \"Malam.\", notifikasi balasanmu sempet nongol sekilas di layar atas lho.", tick: "blue" },
+      { sender: "aku", time: "07.23", text: "Yang ada kata \"telepon aja\" itu. Masuk paket simbiosis juga gak?", tick: "blue" },
+      { type: "sys", text: "07.24 — Leon mengetik... lalu berhenti... lalu mengetik lagi", status: "mengetik...", delay: 1300 },
+      { sender: "leon", time: "07.24", text: "Salah pencet. Itu clipboard kepencet sendiri.", status: "online" },
+      { sender: "aku", time: "07.24", text: "Canggih banget ya clipboard-nya, bisa nyuruh selimutan segala.", tick: "blue" },
+      { sender: "leon", time: "07.25", text: "Udah mandi sana. Nanti telat." },
+      { sender: "aku", time: "07.25", text: "Siap, Pak Dosen.", tick: "blue" },
+
+      { type: "sys", text: "Pukul 18.22 — Sore hari saat hujan deras", status: "online", delay: 1000 },
+      { sender: "aku", time: "18.22", text: "Hujan gede banget di kantor. Payungku ketinggalan di kos.", tick: "blue" },
+      { sender: "leon", time: "18.22", text: "Terus pulang naik apa?" },
+      { sender: "aku", time: "18.23", text: "Belum tahu. Ojol gak ada yang nyangkut, tarifnya naik tiga kali lipat pula.", tick: "blue" },
+      { sender: "aku", time: "18.24", text: "Eh bentar, baru aja Raka lewat lobi. Dia nawarin nebeng mobilnya, searah ke kosku.", tick: "blue" },
+      { type: "sys", text: "18.25 — mengetik... cukup lama... lalu berhenti... lalu mengetik lagi", status: "mengetik...", delay: 1400 },
+      { sender: "leon", time: "18.25", text: "Jangan.", status: "online" },
+      { sender: "leon", time: "18.25", text: "Maksudku tunggu bentar aja. Biasanya jam segini hujannya cuma lewat." },
+      { sender: "aku", time: "18.26", text: "Lumayan lho padahal. Raka punya mobil kering, aku butuh tebengan biar gak kehujanan. Kalau pakai istilah biologi kamu semalem, ini tuh simbiosis mutualisme banget.", tick: "blue" },
+      { sender: "aku", time: "18.26", text: "Si A dapat benefit ini, si B dapat benefit itu. Tanpa perasaan, tanpa baperan. Efisien, kan?", tick: "blue" },
+      { sender: "leon", time: "18.27", text: "Si B-nya emang dapat benefit apa?!" },
+      { sender: "leon", time: "18.27", text: "Dia kan cowok." },
+      { sender: "aku", time: "18.27", text: "Ya benefit-nya punya temen ngobrol biar gak ngantuk kena macet lah. Lagian gak ada kata \"sayang\" atau \"beb\" kok. Aman sesuai SOP.", tick: "blue" },
+      { type: "sys", text: "18.28 — mengetik... berhenti... mengetik...", status: "mengetik...", delay: 1200 },
+      { sender: "leon", time: "18.28", text: "Itu beda kasus.", status: "online" },
+      { sender: "leon", time: "18.28", text: "Aku cowok, aku paham banget modus cowok kayak gitu." },
+      { sender: "aku", time: "18.28", text: "Lho, kok nadanya kayak orang cemburu sih? Ini masuk bab berapa ya di buku panduan FwB?", tick: "blue" },
+      { sender: "leon", time: "18.29", text: "Gak cemburu. Cuma males aja lihat kamu semobil berdua sama cowok yang jelas-jelas—" },
+      { sender: "leon", time: "18.29", deleted: true, text: "Pesan ini telah dihapus" },
+      { sender: "leon", time: "18.29", text: "Maksudku, aku kebetulan lagi di sekitar jalan depan kantormu. Sekalian aja bareng aku daripada ribet nunggu dia." },
+      { sender: "aku", time: "18.30", text: "Kebetulan lewat? Arah kantormu kan beda jauh banget dari sini, Leon.", tick: "blue" },
+      { type: "sys", text: "18.31 — Centang dua berubah biru. Hening.", status: "hening...", delay: 1200 },
+      { sender: "leon", time: "18.32", text: "Tadi sore ngecek ramalan cuaca katanya daerah sini hujan deras.", status: "online" },
+      { sender: "leon", time: "18.32", text: "Terus keinget kamu gak bawa payung." },
+      { sender: "leon", time: "18.32", text: "Jadi ya udah... aku sekalian muter lewat sini." },
+      { sender: "aku", time: "18.32", text: "Oh... \"sekalian muter\" lima kilometer pas jam pulang kantor hujan deras. Simbiosis mutualisme yang penuh dedikasi, ya.", tick: "blue" },
+      { sender: "leon", time: "18.33", text: "Aku hampir nyampe lobi nih, kejebak lampu merah persis di depan." },
+      { sender: "leon", time: "18.33", text: "Pokoknya jangan ikut dia. Tunggu di dalem aja, anginnya kenceng." },
+      { id: "m-1834-sayang", sender: "leon", time: "18.34", text: "Nanti kamu masuk angin lagi, sayang." },
+      { type: "sys", text: "18.34 — Centang dua langsung berubah biru. Hening lima detik penuh... lalu mengetik sangat cepat...", status: "mengetik...", delay: 1500 },
+      { sender: "leon", time: "18.35", text: "Tunggu di dalem aja ya. Jangan hujan-hujanan.", status: "online" },
+      { sender: "leon", time: "18.35", text: "Abaikan chat yang sebelumnya. Udah aku hapus." },
+      { sender: "aku", time: "18.35", text: "Hapus yang mana?", tick: "blue" },
+      {
+        sender: "aku", time: "18.35", tick: "blue",
+        quote: { targetId: "m-1834-sayang", name: "Leon", who: "leon", text: "Nanti kamu masuk angin lagi, sayang." },
+        text: "Yang ini?"
+      },
+      { type: "sys", text: "18.36 — Hening sepuluh detik.", status: "hening...", delay: 1300 },
+      { sender: "leon", time: "18.36", text: "KOK MASIH ADA?!", status: "online" },
+      { sender: "aku", time: "18.36", text: "Selamat ya, Pak Dosen. Kamu barusan panik terus kepencet \"Hapus untuk saya\".", tick: "blue" },
+      {
+        id: "m-1836-ev", sender: "aku", time: "18.36", tick: "blue",
+        media: "evidence-screenshot"
+      },
+      { sender: "aku", time: "18.36", text: "Bukti sahih. Udah aku simpan juga biar gak hilang dari sejarah biologi.", tick: "blue" },
+      { type: "sys", text: "18.37 — Leon online... tidak mengetik selama hampir satu menit penuh.", status: "online", delay: 1500 },
+      { sender: "leon", time: "18.38", text: "Ya udah." },
+      { sender: "leon", time: "18.38", text: "Bodo amat." },
+      { sender: "leon", time: "18.38", text: "Aku udah di depan lobi sekarang, lampu hazard nyala." },
+      { sender: "leon", time: "18.39", text: "Iya, aku cemburu sama Raka." },
+      { sender: "leon", time: "18.39", text: "Iya, semalem aku bohong. Mana ada simbiosis mutualisme yang rela muter lima kilometer pas hujan deras sambil bawa payung cadangan sama kopi susu panas less sugar karena takut kamu kedinginan." },
+      { sender: "leon", time: "18.39", text: "Iya, aku baper. Iya, aku udah gak nganggep kamu FwB dari lama." },
+      { sender: "leon", time: "18.39", text: "Dan soal semalem... tujuanku bukan cuma nawarin telepon. Aku emang kangen aja pengin denger suaramu sebelum tidur." },
+      { sender: "leon", time: "18.40", text: "Puas? Logikaku udah hancur lebur semua nih. Sekarang turun, nanti kopi susumu keburu dingin." },
+
+      { sender: "aku", time: "18.41", text: "Oke, otw lift.", tick: "blue" },
+      { sender: "aku", time: "18.41", text: "Oh iya, satu info kecil.", tick: "blue" },
+      { sender: "aku", time: "18.41", text: "Tadi Raka cuma nawarin tebengan karena kebetulan bareng tunangannya di kursi depan. Aku gak pernah ada niat ikut kok.", tick: "blue" },
+      { type: "sys", text: "18.41 — Centang dua berubah biru.", status: "hening...", delay: 900 },
+      { sender: "leon", time: "18.42", text: "...", status: "online" },
+      { sender: "leon", time: "18.42", text: "Kamu sengaja ngejebak aku pakai kata \"simbiosis\" tadi, ya?" },
+      { sender: "aku", time: "18.42", text: "Siapa suruh kuliahnya kepanjangan semalem.", tick: "blue" },
+      { sender: "aku", time: "18.43", text: "Pintu lobi udah kebuka nih. Kelihatan kok yang lagi megang payung item sambil bengong.", tick: "blue" },
+      { sender: "aku", time: "18.43", text: "Jangan cemberut gitu dong, sayang.", tick: "blue" },
+      { type: "sys", text: "18.43 — mengetik... muncul nyaris sekejap", status: "mengetik...", delay: 800 },
+      { sender: "leon", time: "18.43", text: "Ulangi.", status: "online" },
+      { sender: "leon", time: "18.43", text: "Gak mau lewat chat. Ngomong langsung di sini." },
+      { sender: "aku", time: "18.44", text: "Gak bisa ah. Nanti melanggar pasal HTS.", tick: "blue" },
+      { sender: "leon", time: "18.44", text: "Pasalnya udah aku robek. Sini." }
+    ];
+
+    /* ==========================================================================
+       STATE & ELEMENTS
+       ========================================================================== */
+    const state = {
+      mode: "all",        // 'auto' | 'step' | 'all'
+      speed: 1,           // 1 | 1.5 | 2 | 3
+      index: 0,           // number of rendered STORY items
+      isPlaying: false,
+      soundOn: true,
+      timerId: null,
+      toastTimerId: null,
+      lastSender: null,
+      audioCtx: null
+    };
+
+    const chatArea = document.getElementById("chatArea");
+    const headerStatus = document.getElementById("headerStatus");
+    const statusClock = document.getElementById("statusClock");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressCount = document.getElementById("progressCount");
+    const fakeInputText = document.getElementById("fakeInputText");
+    const waActionBtn = document.getElementById("waActionBtn");
+    const waSendIcon = document.getElementById("waSendIcon");
+    const waToast = document.getElementById("waToast");
+    const btnStartLive = document.getElementById("btnStartLive");
+    const btnStartLiveText = document.getElementById("btnStartLiveText");
+
+    /* ==========================================================================
+       SVG TEMPLATES (Ticks, Media Cards, Icons)
+       ========================================================================== */
+    const DOUBLE_TICK_SVG = (isBlue) => `
+      <svg width="15" height="11" viewBox="0 0 16 11" fill="none" aria-hidden="true">
+        <path d="M1 5.5L4.5 9L11 1.5" stroke="${isBlue ? "#53bdeb" : "#8696a0"}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 5.5L8.5 9L15 1.5" stroke="${isBlue ? "#53bdeb" : "#8696a0"}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
+    const DELETED_ICON_SVG = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+      </svg>`;
+
+    function buildIgStoryDiraHTML() {
+      return `
+        <div class="ig-story-card" data-media-type="ig-story-dira">
+          <div>
+            <div class="ig-story-bars"><span class="done"></span><span class="done"></span><span></span></div>
+            <div class="ig-story-header">
+              <div class="ig-story-dp"><div class="ig-story-dp-inner">D</div></div>
+              <span>dira.n</span>
+              <span style="font-weight:400; opacity:0.8; font-size:11px;">2j</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; align-items:center; flex:1;">
+            <svg width="136" height="116" viewBox="0 0 140 120" fill="none">
+              <circle cx="70" cy="48" r="36" fill="rgba(255,220,180,0.35)"/>
+              <circle cx="52" cy="54" r="12" fill="#2b2d42"/>
+              <path d="M32 104c0-18 8-30 20-30s20 12 20 30" fill="#2b2d42"/>
+              <circle cx="84" cy="50" r="13" fill="#1e1f2e"/>
+              <path d="M62 104c0-20 9-33 22-33s22 13 22 33" fill="#1e1f2e"/>
+              <path d="M68 30c0-3 3.5-4.5 5.5-1.5 2-3 5.5-1.5 5.5 1.5 0 3.5-5.5 7-5.5 7s-5.5-3.5-5.5-7z" fill="#ffccd5"/>
+            </svg>
+          </div>
+          <div class="ig-story-caption">
+            makasih ya sayang udah nemenin hari ini ♡
+          </div>
+        </div>
+      `;
+    }
+
+    function buildEvidenceHTML() {
+      return `
+        <div class="evidence-card" data-media-type="evidence-screenshot">
+          <div class="evidence-tag">Bukti Sahih</div>
+          <div class="evidence-bubble">
+            Nanti kamu masuk angin lagi, sayang.<span class="ev-time">18.34</span>
+          </div>
+          <svg class="evidence-circle-svg" viewBox="0 0 260 66" fill="none" preserveAspectRatio="none">
+            <path d="M18 38 C 12 14, 98 6, 178 11 C 238 15, 252 30, 240 46 C 226 62, 120 64, 52 57 C 14 53, 8 42, 24 27"
+              stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       WEB AUDIO POP SOUND (Subtle WhatsApp-like Pop)
+       ========================================================================== */
+    function playPopSound(isOutgoing = false) {
+      if (!state.soundOn) return;
+      try {
+        if (!state.audioCtx) {
+          state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const ctx = state.audioCtx;
+        if (ctx.state === "suspended") ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const now = ctx.currentTime;
+        if (isOutgoing) {
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.055);
+        } else {
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.065);
+        }
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } catch (e) {
+        // Silently ignore audio errors on restricted environments
+      }
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION PREVIEW (23.32)
+       ========================================================================== */
+    function triggerToastNotification() {
+      if (state.toastTimerId) clearTimeout(state.toastTimerId);
+      waToast.classList.add("show");
+      playPopSound(false);
+      state.toastTimerId = setTimeout(() => {
+        waToast.classList.remove("show");
+      }, 3600);
+    }
+
+    /* ==========================================================================
+       RENDER A SINGLE STORY ITEM
+       ========================================================================== */
+    function createItemElement(item) {
+      if (item.type === "date") {
+        state.lastSender = null;
+        const row = document.createElement("div");
+        row.className = "wa-pill-row";
+        if (item.id) row.id = item.id;
+        row.innerHTML = `<div class="wa-date-pill">${item.text}</div>`;
+        return row;
+      }
+
+      if (item.type === "chapter") {
+        state.lastSender = null;
+        const row = document.createElement("div");
+        row.className = "wa-pill-row";
+        row.innerHTML = `<div class="wa-chapter-pill">${item.text}</div>`;
+        return row;
+      }
+
+      if (item.type === "sys") {
+        state.lastSender = null;
+        const row = document.createElement("div");
+        row.className = "wa-pill-row";
+        const replayBtn = item.replayToast
+          ? `<br><button class="replay-toast-btn" type="button" data-replay-toast="1">↻ Putar ulang pratinjau notifikasi</button>`
+          : "";
+        row.innerHTML = `<div class="wa-sys-pill">${escapeHtml(item.text)}${replayBtn}</div>`;
+        return row;
+      }
+
+      // Chat bubble ('leon' or 'aku')
+      const isOut = item.sender === "aku";
+      const isNewGroup = state.lastSender !== item.sender;
+      state.lastSender = item.sender;
+
+      const row = document.createElement("div");
+      row.className = `wa-msg-row ${isOut ? "out" : "in"}${isNewGroup ? " new-group" : ""}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "wa-bubble";
+      if (item.id) bubble.id = item.id;
+
+      let inner = "";
+
+      // IG Story mini reply header (22.48)
+      if (item.igReply) {
+        inner += `
+          <div class="ig-reply-mini">
+            <div class="ig-reply-thumb">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6">
+                <path d="M5 10h10v6a5 5 0 0 1-10 0z"/><path d="M15 11h2a2 2 0 0 1 0 4h-2"/>
+                <line x1="7" y1="6" x2="7" y2="8"/><line x1="11" y1="5" x2="11" y2="8"/>
+              </svg>
+            </div>
+            <div class="ig-reply-meta">
+              <span class="ig-reply-label">${escapeHtml(item.igReply.label)}</span>
+              <span class="ig-reply-desc">${escapeHtml(item.igReply.desc)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Quote / Reply block
+      if (item.quote) {
+        const qClass = item.quote.who === "leon" ? "q-leon" : "q-aku";
+        inner += `
+          <div class="wa-quote ${qClass}" data-target="${item.quote.targetId}" title="Klik untuk melihat pesan asli">
+            <span class="wa-quote-name">${escapeHtml(item.quote.name)}</span>
+            <span class="wa-quote-text">${escapeHtml(item.quote.text)}</span>
+          </div>
+        `;
+      }
+
+      // Media Cards
+      if (item.media === "ig-story-dira") {
+        inner += `<div class="wa-media-card" data-zoom="ig-story-dira">${buildIgStoryDiraHTML()}<span class="zoom-hint">🔍 Perbesar</span></div>`;
+      } else if (item.media === "evidence-screenshot") {
+        inner += `<div class="wa-media-card" data-zoom="evidence-screenshot">${buildEvidenceHTML()}<span class="zoom-hint">🔍 Perbesar</span></div>`;
+      }
+
+      // Message text / deleted
+      const tickHtml = isOut ? DOUBLE_TICK_SVG(item.tick === "blue") : "";
+      if (item.deleted) {
+        inner += `<span class="wa-text deleted">${DELETED_ICON_SVG} ${escapeHtml(item.text)}</span>`;
+        inner += `<span class="wa-meta-spacer ${isOut ? "" : "in-only"}"></span>`;
+        inner += `<span class="wa-meta">${item.time}${tickHtml}</span>`;
+      } else if (item.media) {
+        inner += `<span class="wa-meta" style="float:none; display:flex; justify-content:flex-end; margin:2px 0 0;">${item.time}${tickHtml}</span>`;
+      } else {
+        const bodyHtml = item.html ? item.html : escapeHtml(item.text);
+        inner += `<span class="wa-text">${bodyHtml}</span>`;
+        inner += `<span class="wa-meta-spacer ${isOut ? "" : "in-only"}"></span>`;
+        inner += `<span class="wa-meta">${item.time}${tickHtml}</span>`;
+      }
+
+      bubble.innerHTML = inner;
+      row.appendChild(bubble);
+      return row;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateHeaderStatus(text) {
+      headerStatus.textContent = text;
+      headerStatus.classList.toggle("typing", text.includes("mengetik"));
+    }
+
+    function updateProgressUI() {
+      const total = STORY.length;
+      const pct = total ? Math.round((state.index / total) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+      progressCount.textContent = `${state.index} / ${total}`;
+
+      if (state.index >= total) {
+        progressLabel.textContent = "Selesai (Babak 1 & 2)";
+        btnStartLiveText.textContent = "Putar Ulang dari Awal";
+      } else if (state.isPlaying) {
+        progressLabel.textContent = "Sedang memutar live...";
+        btnStartLiveText.textContent = "Jeda Pemutaran";
+      } else if (state.mode === "step") {
+        progressLabel.textContent = "Mode Ketuk Lanjut";
+        btnStartLiveText.textContent = "Lanjutkan Putar Otomatis";
+      } else {
+        progressLabel.textContent = "Siap dilanjutkan";
+        btnStartLiveText.textContent = "Mulai Putar Interaktif (Live)";
+      }
+
+      // Swap bottom-right send/mic icon in Step mode
+      if (state.mode === "step" && state.index < total) {
+        fakeInputText.textContent = "Ketuk tombol kirim untuk lanjut...";
+        waSendIcon.innerHTML = `<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>`;
+      } else {
+        fakeInputText.textContent = "Ketik pesan...";
+        waSendIcon.innerHTML = `<path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>`;
+      }
+
+      // Sync mode buttons
+      document.querySelectorAll("[data-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+      document.getElementById("mPlayPause").classList.toggle("active", state.mode === "auto");
+      document.getElementById("mStep").classList.toggle("active", state.mode === "step");
+      document.getElementById("mAll").classList.toggle("active", state.mode === "all");
+      document.getElementById("mPlayPause").textContent = state.isPlaying ? "⏸ Jeda" : "▶ Live";
+    }
+
+    function scrollToBottom(smooth = true) {
+      chatArea.scrollTo({
+        top: chatArea.scrollHeight,
+        behavior: smooth ? "smooth" : "auto"
+      });
+    }
+
+    /* ==========================================================================
+       TYPING INDICATOR HELPERS
+       ========================================================================== */
+    let typingEl = null;
+    function showTyping() {
+      if (typingEl) return;
+      typingEl = document.createElement("div");
+      typingEl.className = "typing-row";
+      typingEl.innerHTML = `<div class="typing-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      chatArea.appendChild(typingEl);
+      updateHeaderStatus("mengetik...");
+      scrollToBottom(true);
+    }
+
+    function hideTyping() {
+      if (typingEl && typingEl.parentNode) {
+        typingEl.parentNode.removeChild(typingEl);
+      }
+      typingEl = null;
+    }
+
+    /* ==========================================================================
+       RENDER MODES
+       ========================================================================== */
+    function clearTimer() {
+      if (state.timerId) {
+        clearTimeout(state.timerId);
+        state.timerId = null;
+      }
+      hideTyping();
+    }
+
+    function renderAllMessages() {
+      clearTimer();
+      state.isPlaying = false;
+      state.mode = "all";
+      state.lastSender = null;
+      chatArea.innerHTML = "";
+
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < STORY.length; i++) {
+        frag.appendChild(createItemElement(STORY[i]));
+      }
+      chatArea.appendChild(frag);
+      state.index = STORY.length;
+      updateHeaderStatus("terakhir dilihat hari ini pukul 18.44");
+      statusClock.textContent = "18.44";
+      updateProgressUI();
+      chatArea.scrollTop = 0;
+    }
+
+    function resetChat() {
+      clearTimer();
+      state.index = 0;
+      state.lastSender = null;
+      chatArea.innerHTML = "";
+      updateHeaderStatus("terakhir dilihat hari ini pukul 20.40");
+      statusClock.textContent = "20.40";
+      updateProgressUI();
+    }
+
+    function appendNextItem(withSound = true) {
+      if (state.index >= STORY.length) {
+        state.isPlaying = false;
+        clearTimer();
+        updateProgressUI();
+        return null;
+      }
+      const item = STORY[state.index++];
+      const el = createItemElement(item);
+      chatArea.appendChild(el);
+
+      if (item.time) statusClock.textContent = item.time;
+      if (item.status) updateHeaderStatus(item.status);
+      if (item.triggerToast) triggerToastNotification();
+      if (withSound && item.sender) playPopSound(item.sender === "aku");
+
+      scrollToBottom(true);
+      updateProgressUI();
+      return item;
+    }
+
+    function scheduleNextAuto() {
+      if (!state.isPlaying || state.mode !== "auto") return;
+      if (state.index >= STORY.length) {
+        state.isPlaying = false;
+        updateProgressUI();
+        return;
+      }
+
+      const next = STORY[state.index];
+      const baseDelay = next.delay
+        ? next.delay
+        : next.type === "date" || next.type === "chapter"
+        ? 650
+        : next.type === "sys"
+        ? 1100
+        : Math.min(1800, 650 + (next.text ? next.text.length * 14 : 500));
+
+      const waitMs = Math.max(240, Math.round(baseDelay / state.speed));
+
+      // Show typing bubble when Leon is about to send a message
+      if (next.sender === "leon") {
+        showTyping();
+      } else {
+        hideTyping();
+      }
+
+      state.timerId = setTimeout(() => {
+        hideTyping();
+        appendNextItem(true);
+        scheduleNextAuto();
+      }, waitMs);
+    }
+
+    function startAutoPlay() {
+      if (state.index >= STORY.length) {
+        resetChat();
+      }
+      state.mode = "auto";
+      state.isPlaying = true;
+      updateProgressUI();
+      scheduleNextAuto();
+    }
+
+    function pauseAutoPlay() {
+      state.isPlaying = false;
+      clearTimer();
+      updateProgressUI();
+    }
+
+    function enterStepMode() {
+      clearTimer();
+      state.isPlaying = false;
+      state.mode = "step";
+      if (state.index >= STORY.length) {
+        resetChat();
+        appendNextItem(false);
+      }
+      updateProgressUI();
+    }
+
+    /* ==========================================================================
+       EVENT DELEGATION (Quotes, Lightbox Zoom, Replay Toast)
+       ========================================================================== */
+    chatArea.addEventListener("click", (e) => {
+      // 1. Replay Toast Button
+      const replayBtn = e.target.closest("[data-replay-toast]");
+      if (replayBtn) {
+        e.stopPropagation();
+        triggerToastNotification();
+        return;
+      }
+
+      // 2. Click Quote -> Scroll & Highlight Original Message
+      const quoteEl = e.target.closest(".wa-quote");
+      if (quoteEl) {
+        e.stopPropagation();
+        const targetId = quoteEl.dataset.target;
+        const targetBubble = document.getElementById(targetId);
+        if (targetBubble) {
+          targetBubble.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetBubble.classList.remove("highlight");
+          void targetBubble.offsetWidth; // force reflow
+          targetBubble.classList.add("highlight");
+        }
+        return;
+      }
+
+      // 3. Click Media Card -> Zoom Lightbox
+      const mediaCard = e.target.closest(".wa-media-card");
+      if (mediaCard) {
+        e.stopPropagation();
+        const kind = mediaCard.dataset.zoom;
+        const lbContent = document.getElementById("lightboxContent");
+        lbContent.innerHTML = kind === "ig-story-dira" ? buildIgStoryDiraHTML() : buildEvidenceHTML();
+        document.getElementById("lightbox").classList.add("open");
+        return;
+      }
+
+      // 4. Tap chat area in Step mode -> next message
+      if (state.mode === "step") {
+        appendNextItem(true);
+      }
+    });
+
+    // Lightbox Close
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    /* ==========================================================================
+       CONTROLS WIRING
+       ========================================================================== */
+    btnStartLive.addEventListener("click", () => {
+      if (state.isPlaying) pauseAutoPlay();
+      else startAutoPlay();
+    });
+
+    document.getElementById("modeAuto").addEventListener("click", startAutoPlay);
+    document.getElementById("modeStep").addEventListener("click", enterStepMode);
+    document.getElementById("modeAll").addEventListener("click", renderAllMessages);
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.speed = parseFloat(btn.dataset.speed);
+      });
+    });
+
+    document.getElementById("jumpBabak1").addEventListener("click", () => {
+      if (state.index < STORY.length) renderAllMessages();
+      const el = document.getElementById("babak1");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("jumpBabak2").addEventListener("click", () => {
+      if (state.index < STORY.length) renderAllMessages();
+      const el = document.getElementById("babak2");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      resetChat();
+      state.mode = "step";
+      appendNextItem(false);
+    });
+
+    // Bottom green button triggers next message in Step mode, or starts Auto play if idle
+    waActionBtn.addEventListener("click", () => {
+      if (state.mode === "step") {
+        appendNextItem(true);
+      } else if (state.index < STORY.length && !state.isPlaying) {
+        startAutoPlay();
+      } else {
+        playPopSound(true);
+      }
+    });
+
+    // Spacebar shortcut for Step mode
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && state.mode === "step" && !lightbox.classList.contains("open")) {
+        e.preventDefault();
+        appendNextItem(true);
+      } else if (e.code === "Escape" && lightbox.classList.contains("open")) {
+        lightbox.classList.remove("open");
+      }
+    });
+
+    // Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("toggleTheme").textContent = isDark ? "🌙 Mode Gelap" : "☀️ Mode Terang";
+      document.getElementById("mTheme").textContent = isDark ? "🌙" : "☀️";
+    }
+    document.getElementById("toggleTheme").addEventListener("click", toggleTheme);
+    document.getElementById("mTheme").addEventListener("click", toggleTheme);
+
+    // Sound Toggle
+    document.getElementById("toggleSound").addEventListener("click", (e) => {
+      state.soundOn = !state.soundOn;
+      e.target.textContent = state.soundOn ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+    });
+
+    // Mobile Toolbar
+    document.getElementById("mPlayPause").addEventListener("click", () => {
+      if (state.isPlaying) pauseAutoPlay();
+      else startAutoPlay();
+    });
+    document.getElementById("mStep").addEventListener("click", () => {
+      if (state.mode !== "step") enterStepMode();
+      else appendNextItem(true);
+    });
+    document.getElementById("mAll").addEventListener("click", renderAllMessages);
+    document.getElementById("mBabak2").addEventListener("click", () => {
+      if (state.index < STORY.length) renderAllMessages();
+      const el = document.getElementById("babak2");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    /* ==========================================================================
+       INITIAL LOAD (Default: Semua tampil rapi & siap dibaca + tombol Live CTA)
+       ========================================================================== */
+    renderAllMessages();
+  </script>
+</body>
+</html>
